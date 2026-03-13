@@ -75,3 +75,27 @@ li {
     border-radius: 4px;
     word-break: break-all;
 }
+li {
+    background: #eee;
+    margin-bottom: 8px;
+    padding: 10px;
+    border-radius: 4px;
+    word-break: break-all;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+li button {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+li button:nth-child(2) {
+    background-color: #ffc107;
+}
+
+li button:nth-child(3) {
+    background-color: #dc3545;
+}

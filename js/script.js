@@ -15,9 +15,38 @@ function validateTask(text) {
 function renderTasks() {
     taskList.textContent = "";
 
-    tasks.forEach(task => {
+    tasks.forEach((task, index) => {
         const li = document.createElement('li');
-        li.textContent = task;
+
+        const span = document.createElement('span');
+        span.textContent = task;
+
+        const editBtn = document.createElement('button');
+        editBtn.textContent = "Editar";
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.textContent = "Excluir";
+
+        
+        editBtn.addEventListener('click', () => {
+            const newTask = prompt("Editar tarefa:", task);
+
+            if (validateTask(newTask)) {
+                tasks[index] = newTask.trim();
+                renderTasks();
+            }
+        });
+
+        
+        deleteBtn.addEventListener('click', () => {
+            tasks.splice(index, 1);
+            renderTasks();
+        });
+
+        li.appendChild(span);
+        li.appendChild(editBtn);
+        li.appendChild(deleteBtn);
+
         taskList.appendChild(li);
     });
 }
